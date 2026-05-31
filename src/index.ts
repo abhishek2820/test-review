@@ -11,11 +11,15 @@ userRouter.get('/users', (req, res) => {
   res.json(users);
 });
 
-app.get('/users/:id', (req, res) => {
+userRouter.get('/:id', (req, res) => {
   const id = req.params.id;
-
-  const user = users.find((u: any) => (u.id = id));
-
+  if (!id) {
+    return res.status(400).json({ error: 'ID is required' });
+  }
+  const user = users.find((u: User) => u.id === id);
+  if (!user) {
+    return res.status(404).json({ error: 'User not found' });
+  }
   res.json(user);
 });
 
