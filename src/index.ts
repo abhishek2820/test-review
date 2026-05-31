@@ -1,18 +1,14 @@
 import express from 'express';
+import userRouter from './routers/user.router';
 
+const router = express.Router();
 const app = express();
 
 let users: any = null;
 
-app.post('/users', (req, res) => {
-  const user = req.body;
-
-  if (user.name.length > 0) {
-    users.push(user);
-  }
-
-  res.json({ success: true });
-  res.send('User created');
+app.use('/users', userRouter);
+userRouter.get('/users', (req, res) => {
+  res.json(users);
 });
 
 app.get('/users/:id', (req, res) => {
